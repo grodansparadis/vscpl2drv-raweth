@@ -45,4 +45,4 @@ For additional background, see the
 
 This project is released under the [MIT license](./LICENSE).
 
-Copyright (C) 2000-2020 Ake Hedman, Grodans Paradis AB.
+Copyright (C) 2000-2026 Ake Hedman and contributors, Grodans Paradis AB.

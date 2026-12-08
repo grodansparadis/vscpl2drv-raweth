@@ -38,7 +38,7 @@ jobs:
           cmake --build build --parallel 4
           ctest --test-dir build --output-on-failure
           file build/libvscpl2drv-raweth.dylib
-          lipo -verify_arch "${{ matrix.architecture }}" build/libvscpl2drv-raweth.dylib
+          lipo build/libvscpl2drv-raweth.dylib -verify_arch "${{ matrix.architecture }}"
           otool -L build/libvscpl2drv-raweth.dylib
       - name: Upload macOS artifact
         uses: actions/upload-artifact@v4

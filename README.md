@@ -1,6 +1,9 @@
 # VSCP Level II Raw Ethernet Driver
 
 [![License](https://img.shields.io/github/license/grodansparadis/vscpl2drv-raweth)](./LICENSE)
+[![Linux](https://github.com/grodansparadis/vscpl2drv-raweth/actions/workflows/build-linux.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-raweth/actions/workflows/build-linux.yml)
+[![Raspberry Pi](https://github.com/grodansparadis/vscpl2drv-raweth/actions/workflows/build-raspberry-pi.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-raweth/actions/workflows/build-raspberry-pi.yml)
+[![macOS](https://github.com/grodansparadis/vscpl2drv-raweth/actions/workflows/build-macos.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-raweth/actions/workflows/build-macos.yml)
 [![GitHub stars](https://img.shields.io/github/stars/grodansparadis/vscpl2drv-raweth)](https://github.com/grodansparadis/vscpl2drv-raweth/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/grodansparadis/vscpl2drv-raweth)](https://github.com/grodansparadis/vscpl2drv-raweth/commits/master)
 [![Documentation](https://img.shields.io/badge/docs-Docsify-blue)](./docs/)
@@ -10,15 +13,30 @@ Ethernet.
 
 ## Requirements
 
-On Linux, install the libpcap development package:
+On Debian or Raspberry Pi OS, install the build dependencies:
 
 ```bash
-sudo apt install libpcap-dev
+sudo apt install build-essential cmake pkg-config libpcap-dev libexpat1-dev \
+  libssl-dev libspdlog-dev nlohmann-json3-dev
 ```
 
-See the [Docsify documentation](./docs/README.md) for driver configuration and
-source layout. The platform-specific source and project files are in
-[`linux/`](./linux/) and [`win32/`](./win32/).
+Build and test with:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+ctest --test-dir build --output-on-failure
+```
+
+The first CMake configure downloads the pinned VSCP sources automatically.
+The shared library is `build/libvscpl2drv-raweth.so`. CI uploads Linux x86-64,
+Raspberry Pi 32-bit ARMv6, Raspberry Pi 64-bit, and macOS artifacts. The ARMv6
+build also supports the original Raspberry Pi and Pi Zero. macOS build
+instructions are in the [documentation](./docs/build.md).
+
+See the [Docsify documentation](./docs/README.md) for driver configuration.
+The directories [`linux/`](./linux/) and [`win32/`](./win32/) contain the legacy
+implementations.
 
 For additional background, see the
 [legacy driver documentation](http://www.vscp.org/docs/vscpd/doku.php?id=level2_driver_raw_ethernet).

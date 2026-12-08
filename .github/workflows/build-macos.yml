@@ -1,0 +1,48 @@
+name: macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            architecture: arm64
+          - runner: macos-15-intel
+            architecture: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install build dependencies
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: brew install cmake pkgconf libpcap openssl@3 expat spdlog nlohmann-json
+      - name: Configure
+        run: |
+          pcap_prefix="$(brew --prefix libpcap)"
+          export PKG_CONFIG_PATH="$pcap_prefix/lib/pkgconfig"
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$(brew --prefix)" \
+            -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
+      - name: Build and test
+        run: |
+          cmake --build build --parallel 4
+          ctest --test-dir build --output-on-failure
+          file build/libvscpl2drv-raweth.dylib
+          lipo -verify_arch "${{ matrix.architecture }}" build/libvscpl2drv-raweth.dylib
+          otool -L build/libvscpl2drv-raweth.dylib
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscpl2drv-raweth-macos-${{ matrix.architecture }}
+          path: build/libvscpl2drv-raweth.dylib
+          if-no-files-found: error

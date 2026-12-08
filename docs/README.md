@@ -1,8 +1,8 @@
 # VSCP Level II Raw Ethernet Driver
 
-This driver carries VSCP events over raw Ethernet using libpcap. Its Linux
-implementation and Windows project files are in the repository's `linux/` and
-`win32/` directories.
+This driver carries VSCP events over raw Ethernet using libpcap. The current
+Level II implementation is in the repository's `src/` directory. The `linux/`
+and `win32/` directories contain legacy implementations.
 
 * [Configure the driver](configuration.md)
 * [Build files and requirements](build.md)

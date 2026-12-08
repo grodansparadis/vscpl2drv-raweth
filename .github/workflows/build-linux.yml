@@ -1,0 +1,38 @@
+name: Linux
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: debian:bookworm
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git build-essential cmake pkg-config \
+            libpcap-dev libexpat1-dev libssl-dev libspdlog-dev nlohmann-json3-dev file
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel 4
+      - name: Test
+        run: |
+          ctest --test-dir build --output-on-failure
+          ./build/raweth-live-test
+          file build/libvscpl2drv-raweth.so
+          ldd -r build/libvscpl2drv-raweth.so
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscpl2drv-raweth-linux-x86_64
+          path: build/libvscpl2drv-raweth.so
+          if-no-files-found: error

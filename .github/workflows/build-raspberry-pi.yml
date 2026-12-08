@@ -1,0 +1,82 @@
+name: Raspberry Pi
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arm64:
+    name: Raspberry Pi 64-bit
+    runs-on: ubuntu-24.04-arm
+    container: debian:bookworm
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git build-essential cmake pkg-config \
+            libpcap-dev libexpat1-dev libssl-dev libspdlog-dev nlohmann-json3-dev file
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel 4
+      - name: Test
+        run: |
+          ctest --test-dir build --output-on-failure
+          ./build/raweth-live-test
+          file build/libvscpl2drv-raweth.so
+          readelf -h build/libvscpl2drv-raweth.so | grep -q AArch64
+          ldd -r build/libvscpl2drv-raweth.so
+      - name: Upload 64-bit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscpl2drv-raweth-raspberry-pi-arm64
+          path: build/libvscpl2drv-raweth.so
+          if-no-files-found: error
+
+  armv6:
+    name: Raspberry Pi 32-bit ARMv6
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Enable ARM emulation
+        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+        with:
+          platforms: arm
+      - name: Prepare Raspberry Pi OS build image
+        run: |
+          docker run --name raweth-armv6-deps --platform linux/arm/v6 \
+            vascoguita/raspios@sha256:1a7c29fcef03cf4fe161c1d5d7f95db191d56b9a3d15370ff9f12b931fa30c46 \
+            sh -c 'mkdir -p /var/lib/apt/lists/partial /var/cache/apt/archives/partial && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates build-essential cmake pkg-config libpcap-dev libexpat1-dev libssl-dev libspdlog-dev nlohmann-json3-dev file binutils'
+          docker commit raweth-armv6-deps raweth-armv6-build
+          docker rm raweth-armv6-deps
+      - name: Build and test ARMv6 artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/raweth-armv6"
+          docker run --rm --platform linux/arm/v6 \
+            -v "$GITHUB_WORKSPACE:/src:ro" -v "$RUNNER_TEMP/raweth-armv6:/build" \
+            raweth-armv6-build sh -c '
+              set -e
+              cmake -S /src -B /build -DCMAKE_BUILD_TYPE=Release \
+                -DCMAKE_C_FLAGS="-march=armv6 -mfpu=vfp -mfloat-abi=hard" \
+                -DCMAKE_CXX_FLAGS="-march=armv6 -mfpu=vfp -mfloat-abi=hard"
+              cmake --build /build --parallel 2
+              ctest --test-dir /build --output-on-failure
+              file /build/libvscpl2drv-raweth.so
+              readelf -h /build/libvscpl2drv-raweth.so | grep -q ARM
+              readelf -A /build/libvscpl2drv-raweth.so | grep -E "Tag_CPU_arch: v[1-6]($|[^0-9])"
+              ldd -r /build/libvscpl2drv-raweth.so
+            '
+      - name: Upload 32-bit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscpl2drv-raweth-raspberry-pi-armv6
+          path: ${{ runner.temp }}/raweth-armv6/libvscpl2drv-raweth.so
+          if-no-files-found: error

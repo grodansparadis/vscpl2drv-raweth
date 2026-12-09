@@ -1,0 +1,55 @@
+menu "VSCP raw Ethernet demo"
+
+config DEMO_PHY_ADDR
+    int "LAN8720A PHY address (-1 for auto-detection)"
+    range -1 31
+    default -1
+
+config DEMO_PHY_RESET_GPIO
+    int "PHY reset GPIO (-1 if not connected)"
+    range -1 39
+    default -1
+
+config DEMO_OSC_ENABLE_GPIO
+    int "50 MHz oscillator enable GPIO (-1 if always on)"
+    range -1 33
+    default -1
+    help
+        GPIO driven high to enable the external 50 MHz RMII reference
+        clock before Ethernet initialization. Set to 16 for the
+        WT32-ETH01 board. Leave at -1 when the clock is always running.
+
+config DEMO_LIMIT_10M
+    bool "Limit Ethernet link to 10 Mbit/s"
+    default n
+    help
+        Advertise only 10BASE-T during auto-negotiation. Useful when
+        100 Mbit/s links are unstable on jumper-wired LAN8720A modules
+        or marginal power supplies.
+
+config DEMO_LED_GPIO
+    int "LED GPIO"
+    range 0 33
+    default 2
+
+config DEMO_LED_ON_LEVEL
+    int "LED on level (0 for active low, 1 for active high)"
+    range 0 1
+    default 1
+
+config DEMO_BUTTON_GPIO
+    int "Button GPIO (active low)"
+    range 0 33
+    default 32
+
+config DEMO_ZONE
+    int "VSCP zone"
+    range 0 254
+    default 0
+
+config DEMO_SUBZONE
+    int "VSCP subzone"
+    range 0 254
+    default 0
+
+endmenu

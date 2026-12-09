@@ -1,4 +1,5 @@
 * [Introduction](README.md)
 * [Configuration](configuration.md)
 * [Build files and requirements](build.md)
+* [ESP32 demo node](demo.md)
 * [Useful links](links.md)

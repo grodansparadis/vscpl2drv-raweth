@@ -38,6 +38,10 @@ See the [Docsify documentation](./docs/README.md) for driver configuration.
 The directories [`linux/`](./linux/) and [`win32/`](./win32/) contain the legacy
 implementations.
 
+For a hardware-verified ESP32 and LAN8720A example node, see
+[`vscp-demo-esp32-raw-eth/`](./vscp-demo-esp32-raw-eth/) and the
+[demo documentation](./docs/demo.md).
+
 For additional background, see the
 [legacy driver documentation](http://www.vscp.org/docs/vscpd/doku.php?id=level2_driver_raw_ethernet).
 

@@ -17,6 +17,12 @@ only a 25 MHz crystal and no 50 MHz output is insufficient without an
 appropriate external clock. Check the actual module schematic and supply
 requirements; don't apply 5 V to ESP32 GPIOs.
 The demo uses ESP-IDF's generic IEEE 802.3 PHY driver for the LAN8720A.
+Connection diagrams and schematics for comparable ESP32 + Ethernet hardware
+are available in the
+[Frankfurt Ethernet module repository](https://github.com/grodansparadis/can4vscp-frankfurt-eth)
+(see its [`esp32-version`](https://github.com/grodansparadis/can4vscp-frankfurt-eth/tree/master/esp32-version)
+and [`esp32-version-poe`](https://github.com/grodansparadis/can4vscp-frankfurt-eth/tree/master/esp32-version-poe)
+directories).
 
 | LAN8720A signal | ESP32 GPIO |
 | --- | --- |

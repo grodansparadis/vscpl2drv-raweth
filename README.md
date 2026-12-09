@@ -40,7 +40,9 @@ implementations.
 
 For a hardware-verified ESP32 and LAN8720A example node, see
 [`vscp-demo-esp32-raw-eth/`](./vscp-demo-esp32-raw-eth/) and the
-[demo documentation](./docs/demo.md).
+[demo documentation](./docs/demo.md). Connection diagrams and related
+ESP32 Ethernet hardware are available in the
+[Frankfurt Ethernet module repository](https://github.com/grodansparadis/can4vscp-frankfurt-eth).
 
 For additional background, see the
 [legacy driver documentation](http://www.vscp.org/docs/vscpd/doku.php?id=level2_driver_raw_ethernet).

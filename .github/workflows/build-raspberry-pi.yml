@@ -52,7 +52,7 @@ jobs:
           platforms: arm
       - name: Prepare Raspberry Pi OS build image
         run: |
-          docker run --name raweth-armv6-deps --platform linux/arm/v6 \
+          docker run --name raweth-armv6-deps --platform linux/arm/v6 --tmpfs /run \
             vascoguita/raspios@sha256:1a7c29fcef03cf4fe161c1d5d7f95db191d56b9a3d15370ff9f12b931fa30c46 \
             sh -c 'mkdir -p /var/lib/apt/lists/partial /var/cache/apt/archives/partial && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates build-essential cmake pkg-config libpcap-dev libexpat1-dev libssl-dev libspdlog-dev nlohmann-json3-dev file binutils'
           docker commit raweth-armv6-deps raweth-armv6-build

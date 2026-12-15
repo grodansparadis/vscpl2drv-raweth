@@ -3,3 +3,5 @@
 * [Build files and requirements](build.md)
 * [ESP32 demo node](demo.md)
 * [Useful links](links.md)
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/vscpl2drv-raweth/releases/download/docs-latest/vscpl2drv-raweth.pdf)

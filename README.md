@@ -52,3 +52,10 @@ For additional background, see the
 This project is released under the [MIT license](./LICENSE).
 
 Copyright (C) 2000-2026 Ake Hedman and contributors, Grodans Paradis AB.
+
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[vscpl2drv-raweth.pdf](https://github.com/grodansparadis/vscpl2drv-raweth/releases/download/docs-latest/vscpl2drv-raweth.pdf) (latest, made from the docs on master).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).

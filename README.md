@@ -8,6 +8,8 @@
 [![Last commit](https://img.shields.io/github/last-commit/grodansparadis/vscpl2drv-raweth)](https://github.com/grodansparadis/vscpl2drv-raweth/commits/master)
 [![Documentation](https://img.shields.io/badge/docs-Docsify-blue)](./docs/)
 
+**Documentation:** <https://grodansparadis.github.io/vscpl2drv-raweth/>
+
 This is a VSCP Level II driver for sending and receiving VSCP events over raw
 Ethernet.
 

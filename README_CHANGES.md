@@ -5,11 +5,13 @@ Add each change under **Unreleased** when it is made. When a release is
 tagged, rename **Unreleased** to the version and date, and start a new
 **Unreleased** section above it.
 
-## Unreleased
+## v1.2.0 - 2026-12-29
 
+- Packages: Debian packages for amd64, arm64 and armhf (Raspberry Pi OS, ARMv6), which install the driver in `/var/lib/vscp/drivers/level2/`, also in the VSCP apt repository, https://apt.vscp.org. The version (1.2.0) is in CMakeLists.txt. The CI uses spdlog with its own fmt, so the packages do not depend on a fmt library.
+- CI: a version tag makes the release, with the changes, the packages and libraries, and the PDF manual (`.github/workflows/release.yml`; run by hand it is a dry run)
 - Docs: link to the documentation at the top of the README
 - vscp library b77097bc: VSCP event dates read from JSON and XML were one month late, and the legacy JSON key `vscpObId` is read
-Nothing yet.
+
 
 ## 1.1.0 - 2026-12-09
 

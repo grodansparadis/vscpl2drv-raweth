@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
-project(vscpl2drv-raweth LANGUAGES C CXX)
+# The driver's version, also the version of its packages and releases
+project(vscpl2drv-raweth VERSION 1.2.0 LANGUAGES C CXX)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT APPLE)
   message(FATAL_ERROR "The raw Ethernet driver currently supports Linux and macOS only")
@@ -81,4 +82,34 @@ if(BUILD_TESTING)
     target_include_directories(raweth-live-test PRIVATE "${VSCP_SOURCE_DIR}/src/vscp/common")
     target_link_libraries(raweth-live-test PRIVATE vscpl2drv-raweth PkgConfig::PCAP)
   endif()
+endif()
+
+# --- Install and packages (Linux) -------------------------------------------
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX /usr CACHE PATH "Install prefix" FORCE)
+  endif()
+  include(GNUInstallDirs)
+  # Where the VSCP daemons look for Level II drivers
+  install(TARGETS vscpl2drv-raweth LIBRARY DESTINATION /var/lib/vscp/drivers/level2)
+  install(FILES README.md LICENSE README_CHANGES.md docs/configuration.md docs/build.md
+          DESTINATION ${CMAKE_INSTALL_DOCDIR})
+
+  set(CPACK_PACKAGE_NAME vscpl2drv-raweth)
+  set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
+  set(CPACK_PACKAGE_VENDOR "the VSCP Project")
+  set(CPACK_PACKAGE_CONTACT "akhe@vscp.org")
+  set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
+      "VSCP Level II driver that sends and receives VSCP events as raw Ethernet frames")
+  set(CPACK_RESOURCE_FILE_LICENSE "${PROJECT_SOURCE_DIR}/LICENSE")
+  set(CPACK_GENERATOR "DEB")
+  set(CPACK_SET_DESTDIR ON)
+  set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+  # Every build is native (also the Raspberry Pi ones), so dpkg-shlibdeps
+  # finds the libraries the driver needs (libpcap, OpenSSL, expat)
+  set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+  set(CPACK_DEBIAN_PACKAGE_SECTION "net")
+  set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
+  include(CPack)
 endif()
